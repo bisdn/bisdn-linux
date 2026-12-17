@@ -1,0 +1,12 @@
+header:
+    version: 14
+env:
+    # Export variables (if set) to bitbake via BB_ENV_PASSTHROUGH_ADDITIONS
+    BASEBOXD_REVISION: null
+
+local_conf_header:
+    baseboxd-local-conf: |
+      # set new baseboxd revision
+      SRCREV:pn-baseboxd = "${BASEBOXD_REVISION}"
+      # disable branch check
+      SRC_URI:append:pn-baseboxd = ";nobranch=1"
